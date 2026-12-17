@@ -18,7 +18,7 @@
 
 <br/>
 
-[![Download APK](https://img.shields.io/badge/⬇️%20Download%20App-Latest%20Release-0d9488?style=for-the-badge)](https://github.com/Rahul-Dahale/Daybook/releases/download/v0.0.1/Daybook.apk)
+[![Download APK](https://img.shields.io/badge/⬇️%20Download%20App-Latest%20Release-0d9488?style=for-the-badge)](https://github.com/Rahul-Dahale/Daybook/releases/download/v1.1.0/Daybook.apk)
 
 </div>
 
