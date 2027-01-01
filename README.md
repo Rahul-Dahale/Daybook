@@ -78,17 +78,6 @@ Get the latest Android build from the [Releases page](https://github.com/Rahul-D
 
 ---
 
-## 🔧 Build with GitHub Actions
-
-Every push to `main` and every pull request builds an APK. Download it from the run's **Artifacts** in the **Actions** tab.
-
-To publish signed releases:
-
-1. Create a key once and keep it safe: `keytool -genkeypair -v -keystore daybook.jks -alias daybook -keyalg RSA -keysize 2048 -validity 10000`
-2. In *Settings > Secrets and variables > Actions*, add `KEYSTORE_BASE64` (output of `base64 -w0 daybook.jks`, or `base64 -i daybook.jks` on macOS) and `KEYSTORE_PASSWORD`.
-3. Tag and push: `git tag v1.2.0 && git push origin v1.2.0`
-
----
 
 ## 📄 License
 
