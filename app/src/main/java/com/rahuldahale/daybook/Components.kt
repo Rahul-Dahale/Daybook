@@ -120,16 +120,14 @@ fun headingStyle(size: TextUnit, lineHeight: TextUnit): TextStyle = TextStyle(
 fun Modifier.glass(shape: Shape): Modifier = composed {
     val c = MaterialTheme.colorScheme
     val dark = LocalIsDark.current
-    val base = c.surfaceContainer.copy(alpha = if (dark) 0.62f else 0.80f)
-    val hi = Color.White.copy(alpha = if (dark) 0.10f else 0.45f)
-    val lo = Color.White.copy(alpha = if (dark) 0.02f else 0.04f)
-    val edgeTop = Color.White.copy(alpha = if (dark) 0.22f else 0.95f)
-    val edgeBottom = c.outlineVariant.copy(alpha = if (dark) 0.15f else 0.35f)
-    this.shadow(if (dark) 0.dp else 6.dp, shape, ambientColor = c.primary.copy(alpha = 0.12f), spotColor = c.primary.copy(alpha = 0.18f))
-        .clip(shape)
-        .background(base)
-        .background(Brush.verticalGradient(listOf(hi, lo)))
-        .border(1.dp, Brush.linearGradient(listOf(edgeTop, edgeBottom)), shape)
+    val w = Color.White
+    this.clip(shape)
+        .background(c.surface.copy(alpha = if (dark) 0.45f else 0.55f))
+        .background(Brush.linearGradient(listOf(c.primary.copy(alpha = 0.16f), Color.Transparent, c.tertiary.copy(alpha = 0.16f))))
+        .background(Brush.verticalGradient(0f to w.copy(alpha = if (dark) 0.14f else 0.50f), 0.45f to Color.Transparent, 1f to w.copy(alpha = 0.06f)))
+        .border(1.2.dp, Brush.linearGradient(listOf(
+            w.copy(alpha = if (dark) 0.45f else 1f), c.primary.copy(alpha = 0.35f), w.copy(alpha = 0.08f),
+            c.tertiary.copy(alpha = 0.45f), w.copy(alpha = if (dark) 0.30f else 0.9f))), shape)
 }
 
 fun Modifier.bounceClick(onClick: () -> Unit): Modifier = composed {
@@ -142,8 +140,8 @@ fun Modifier.bounceClick(onClick: () -> Unit): Modifier = composed {
 
 fun Modifier.appear(delayMs: Int = 0): Modifier = composed {
     val a = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { a.animateTo(1f, tween(520, delayMs, FastOutSlowInEasing)) }
-    this.graphicsLayer { alpha = a.value; translationY = (1f - a.value) * 48f }
+    LaunchedEffect(Unit) { kotlinx.coroutines.delay(delayMs.toLong()); a.animateTo(1f, spring(dampingRatio = 0.7f, stiffness = 180f)) }
+    this.graphicsLayer { alpha = a.value.coerceIn(0f, 1f); translationY = (1f - a.value) * 60f; scaleX = 0.94f + 0.06f * a.value; scaleY = scaleX }
 }
 
 fun Modifier.paperLines(lineHeight: TextUnit, shift: Dp, line: Color, marginX: Dp? = null, margin: Color = Color.Transparent): Modifier =
@@ -175,6 +173,10 @@ fun GlassBackground(modifier: Modifier = Modifier, content: @Composable () -> Un
             blob(c.primary.copy(alpha = k), w * (0.1f + 0.6f * a), h * (0.05f + 0.15f * b), r)
             blob(c.tertiary.copy(alpha = k * 0.9f), w * (0.9f - 0.5f * a), h * (0.6f + 0.3f * b), r * 0.9f)
             blob(c.secondary.copy(alpha = k * 0.7f), w * (0.2f + 0.3f * b), h * (0.95f - 0.2f * a), r * 0.8f)
+
+            blob(Color(0xFFEC4899).copy(alpha = k * 0.6f), w * (1f - 0.3f * b), h * (0.1f + 0.3f * a), r * 0.55f)
+            blob(Color(0xFF06B6D4).copy(alpha = k * 0.6f), w * (0.05f + 0.3f * a), h * (0.45f + 0.2f * b), r * 0.55f)
+            blob(Color(0xFFF59E0B).copy(alpha = k * 0.5f), w * (0.6f * b + 0.2f), h * (0.75f + 0.2f * a), r * 0.5f)
 
             // Faint dot grid, like the dotted paper of a notebook.
             val step = 26.dp.toPx()

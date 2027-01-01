@@ -63,8 +63,11 @@ fun AppLogo(key: String, size: Dp, corner: Dp = 0.dp, forceDark: Boolean? = null
     val id = remember(key) {
         ctx.resources.getIdentifier("ic_fg_${key}_light", "drawable", ctx.packageName)
     }
-    Box(Modifier.size(size), contentAlignment = Alignment.Center) {
-        Image(painterResource(id), "Daybook logo", Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+    val bg = remember(key) { ctx.resources.getIdentifier("ic_bg_$key", "drawable", ctx.packageName) }
+    Box(Modifier.size(size).clip(RoundedCornerShape(if (corner > 0.dp) corner else size * 0.24f)), contentAlignment = Alignment.Center) {
+        // Adaptive icon layers show their middle two thirds, hence the 1.5x scale.
+        Image(painterResource(bg), null, Modifier.fillMaxSize().scale(1.5f))
+        Image(painterResource(id), "Daybook logo", Modifier.fillMaxSize().scale(1.5f))
     }
 }
 

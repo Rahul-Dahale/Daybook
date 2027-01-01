@@ -90,6 +90,8 @@ fun EventsScreen(user: User) {
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item { Text("Events", Modifier.appear(0), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold) }
+            item { Text("Important days", color = c.primary, fontWeight = FontWeight.Bold) }
+            item { ImportantDays() }
             if (all.isEmpty()) item {
                 Text("No events yet. Tap + to add one.", color = c.onSurfaceVariant, modifier = Modifier.fillMaxWidth().padding(20.dp), textAlign = TextAlign.Center)
             }

@@ -195,6 +195,7 @@ fun DiaryScreen(user: User) {
                     }
                 }
             }
+            items(occasionsOn(sel), key = { sel.toString() + it.name }) { WishCard(it, Modifier.animateItem()) }
             item {
                 Row(Modifier.appear(80), verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = { month = month.minusMonths(1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, "Previous month") }
@@ -401,6 +402,9 @@ fun RowScope.DayCell(
                 Icon(Icons.Filled.Star, null, Modifier.size(10.dp), tint = Gold)
                 Text("$rating", color = fg, fontSize = 9.sp, fontWeight = FontWeight.Bold)
             }
+        }
+        occasionsOn(date).firstOrNull()?.let {
+            Box(Modifier.align(Alignment.BottomStart).size(8.dp).clip(CircleShape).background(Brush.linearGradient(listOf(it.a, it.b))))
         }
         Row(Modifier.align(Alignment.BottomEnd), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
             if (birthday) Box(Modifier.size(7.dp).clip(RoundedCornerShape(2.dp)).background(Gold))

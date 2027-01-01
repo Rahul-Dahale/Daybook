@@ -121,8 +121,8 @@ fun NavBar(selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier
     ) {
         items.forEachIndexed { i, item ->
             val on = i == selected
-            val bg by animateColorAsState(if (on) c.primary.copy(alpha = 0.92f) else Color.Transparent, tween(300), label = "nb")
-            val fg by animateColorAsState(if (on) c.onPrimary else c.onSurfaceVariant, tween(300), label = "nf")
+            val bg by animateColorAsState(if (on) listOf(Color(0xFF7C3AED), Color(0xFF059669), Color(0xFFDB2777), Color(0xFFEA580C))[i] else Color.Transparent, tween(300), label = "nb")
+            val fg by animateColorAsState(if (on) Color.White else c.onSurfaceVariant, tween(300), label = "nf")
             val sc by animateFloatAsState(if (on) 1.12f else 1f, spring(dampingRatio = 0.5f, stiffness = 400f), label = "ns")
             Row(
                 Modifier.bounceClick { onSelect(i) }.clip(CircleShape).background(bg)
@@ -178,6 +178,7 @@ fun MainScreen(user: User, onLock: () -> Unit) {
                                 alpha = 1f - 0.55f * offset
                                 val s = 1f - 0.07f * offset
                                 scaleX = s; scaleY = s
+                                rotationY = ((pager.currentPage - i) + pager.currentPageOffsetFraction).coerceIn(-1f, 1f) * -12f
                             }
                         ) {
                             when (i) {
